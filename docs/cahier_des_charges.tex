@@ -1,0 +1,127 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\geometry{hmargin=2.5cm,vmargin=2.5cm}
+
+\title{\textbf{Cahier des Charges}\\ \large Projet : DZ-Fit - Annuaire de Salles de Sport en Algérie}
+\author{Équipe de Développement}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Présentation du Projet}
+
+\subsection{Contexte}
+Le secteur du fitness en Algérie est en pleine expansion. Cependant, il est difficile pour les utilisateurs de trouver des informations centralisées et fiables sur les salles de sport (équipements, horaires, tarifs, localisation). D'autre part, les gérants de salles manquent d'outils numériques pour promouvoir leur activité.
+
+\subsection{Objectifs}
+Le projet \textbf{DZ-Fit} vise à développer une plateforme web permettant de :
+\begin{itemize}
+    \item Faciliter la recherche de salles de sport pour les utilisateurs via une carte interactive et des filtres.
+    \item Offrir aux gérants de salles un espace pour gérer leur vitrine numérique.
+    \item Fournir une administration pour modérer le contenu et gérer les utilisateurs.
+\end{itemize}
+
+\section{Spécifications Fonctionnelles}
+
+\subsection{Acteurs du Système}
+\begin{itemize}
+    \item \textbf{Visiteur / Utilisateur Membre} : Personne cherchant une salle de sport.
+    \item \textbf{Gérant (Manager)} : Propriétaire d'une salle de sport.
+    \item \textbf{Administrateur} : Gestionnaire de la plateforme.
+\end{itemize}
+
+\subsection{Fonctionnalités par Acteur}
+
+\subsubsection{1. Pour les Utilisateurs (Membres)}
+\begin{itemize}
+    \item \textbf{Recherche et Exploration} :
+        \begin{itemize}
+            \item Recherche par mots-clés (nom, ville).
+            \item Filtrage par équipements (piscine, sauna, etc.) et services.
+            \item Visualisation des salles sur une carte interactive (Leaflet).
+            \item Géolocalisation pour trouver les salles à proximité.
+        \end{itemize}
+    \item \textbf{Consultation} :
+        \begin{itemize}
+            \item Fiche détaillée de la salle (Photos, Description, Horaires, Tarifs).
+            \item Consultation du planning des cours.
+            \item Lecture des avis et notes.
+        \end{itemize}
+    \item \textbf{Authentification} : Inscription et connexion (Email/Mot de passe).
+\end{itemize}
+
+\subsubsection{2. Pour les Gérants (Managers)}
+\begin{itemize}
+    \item \textbf{Inscription Salle} : Formulaire d'inscription avec géocodage de l'adresse.
+    \item \textbf{Tableau de Bord (Dashboard)} :
+        \begin{itemize}
+            \item Gestion du profil de la salle (Nom, Description, Contact).
+            \item Gestion de la localisation (Modification sur carte).
+            \item Gestion des équipements et services proposés.
+            \item Gestion du planning des cours (Ajout/Suppression).
+            \item Gestion des abonnements et tarifs.
+            \item Upload de photos.
+        \end{itemize}
+\end{itemize}
+
+\subsubsection{3. Pour l'Administrateur}
+\begin{itemize}
+    \item \textbf{Tableau de Bord Global} : Statistiques (Nombre d'utilisateurs, salles actives).
+    \item \textbf{Gestion des Utilisateurs} : Bannissement/Activation des comptes membres.
+    \item \textbf{Gestion des Managers} : Validation des nouvelles inscriptions de salles, suspension de salles.
+\end{itemize}
+
+\section{Spécifications Techniques}
+
+\subsection{Stack Technologique}
+\begin{itemize}
+    \item \textbf{Frontend} : React.js avec le framework Next.js (App Router).
+    \item \textbf{Langage} : TypeScript pour la robustesse du code.
+    \item \textbf{Styles} : Tailwind CSS pour un design moderne et responsive.
+    \item \textbf{Cartographie} : Leaflet (via React-Leaflet) et OpenStreetMap.
+    \item \textbf{Icônes} : Lucide React.
+    \item \textbf{Notifications} : Sonner (Toasts).
+\end{itemize}
+
+\subsection{Architecture}
+L'application suit une architecture moderne basée sur des composants réutilisables.
+\begin{itemize}
+    \item \texttt{app/} : Routes et pages (Next.js App Router).
+    \item \texttt{components/} : Composants UI (Boutons, Cartes, Modales).
+    \item \texttt{lib/} : Fonctions utilitaires et données mockées.
+\end{itemize}
+
+\section{Exigences Non-Fonctionnelles}
+
+\subsection{Ergonomie et Design}
+\begin{itemize}
+    \item Interface utilisateur intuitive et épurée (Dark Mode par défaut).
+    \item Responsive Design (Adapté aux mobiles, tablettes et desktops).
+    \item Feedback utilisateur immédiat (Toasts de confirmation, états de chargement).
+\end{itemize}
+
+\subsection{Performance}
+\begin{itemize}
+    \item Chargement rapide des pages (Server Side Rendering - SSR).
+    \item Optimisation des images.
+\end{itemize}
+
+\section{Livrables}
+\begin{itemize}
+    \item Code source complet (Repository Git).
+    \item Documentation technique.
+    \item Manuel d'utilisation (Walkthrough).
+\end{itemize}
+
+\end{document}
